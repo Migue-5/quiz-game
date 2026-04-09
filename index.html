@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>quiz game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- PANTALLA DE INICIO La primera que ve el usuario. Las otras pantallas
+      empiezan ocultas. -->
+      <div id="pantalla-inicio">
+        <h1>Quiz de preguntas</h1>
+        <p>10 preguntas · 15 segundos por pregunta</p>
+        <button onclick="iniciarJuego()">Iniciar juego</button>
+      </div>
+
+      <!--
+      PANTALLA DEL JUEGO
+      Se muestra cuando el juego está en curso.
+    -->
+      <div id="pantalla-juego" style="display: none">
+        <!-- Barra superior: progreso y puntaje -->
+        <div id="barra-superior">
+          <span id="progreso">pregunta 1 de 10</span>
+          <span id="puntaje">puntaje: 0</span>
+        </div>
+
+        <!-- Temporizador -->
+        <div id="temporizador">15</div>
+
+        <!-- Pregunta -->
+        <h2 id="pregunta-texto"></h2>
+
+        <!-- Opciones: se generan dinámicamente con JS -->
+        <div id="opciones"></div>
+      </div>
+
+      <!--
+      PANTALLA FINAL
+      Se muestra cuando terminan todas las preguntas.
+    -->
+      <div id="pantalla-final" style="display: none">
+        <h2>Juego terminado</h2>
+        <p id="resultado-final"></p>
+        <p id="mensaje-final"></p>
+        <button onclick="reiniciarJuego()">Jugar de nuevo</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
